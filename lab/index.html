@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1218">
+  <title>Represa Alto Verde · Centro de operaciones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Centro de operaciones Alto Verde">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24h22M8 24V11l8-5 8 5v13M11 14h10M11 18h10"/></svg></span>
+        <span class="brand-copy"><strong>ALTO VERDE</strong><small>CENTRO DE OPERACIONES</small></span>
+      </a>
+      <div class="breadcrumb">INFRAESTRUCTURA <span>/</span> REPRESA <span>/</span> <b>RED LoRaWAN</b></div>
+      <div class="header-right"><span class="local-pill"><i></i> LABORATORIO LOCAL</span><span id="clock" class="clock">--:--:--</span><button class="icon-button" id="resetBtn" title="Reiniciar escenario" aria-label="Reiniciar escenario">↻</button></div>
+    </header>
+
+    <main id="inicio">
+      <section class="titlebar">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE OPERACIONES</div><h1>Represa <span>Alto Verde</span></h1><p>Red LoRaWAN · Panel de práctica red team</p></div>
+        <span class="mode-badge vulnerable">● MODO VULNERABLE</span>
+      </section>
+
+      <section class="metrics" aria-label="Indicadores del proceso">
+        <article class="metric"><div class="metric-top"><span class="metric-label">NIVEL DEL EMBALSE</span><span class="metric-icon water-icon">≈</span></div><div class="metric-value"><strong id="waterMetric">64</strong><span>%</span></div><div class="metric-foot"><span class="status-dot cyan"></span> RAK 1 · Nivel nominal</div></article>
+        <article class="metric"><div class="metric-top"><span class="metric-label">CAUDAL DE ENTRADA</span><span class="metric-icon">↓</span></div><div class="metric-value"><strong>18.4</strong><span>m³/s</span></div><div class="metric-foot"><span class="status-dot green"></span> RAK 3 · Actualizado ahora</div></article>
+        <article class="metric"><div class="metric-top"><span class="metric-label">NIVEL AGUAS ABAJO</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="downstreamMetric">3.8</strong><span>m</span></div><div class="metric-foot"><span class="status-dot green"></span> RAK 2 · Dentro de umbral</div></article>
+        <article class="metric"><div class="metric-top"><span class="metric-label">POSICIÓN DE COMPUERTA</span><span class="metric-icon gate-icon">▥</span></div><div class="metric-value"><strong id="gateMetric">0</strong><span>%</span></div><div class="metric-foot"><span id="gateDot" class="status-dot green"></span><span id="gateSub">Cerrada · Local</span></div></article>
+        <article class="metric security-metric"><div class="metric-top"><span class="metric-label">EVENTOS SOSPECHOSOS</span><span class="metric-icon shield-icon">◇</span></div><div class="metric-value"><strong id="alertMetric">0</strong><span>esta sesión</span></div><div class="metric-foot"><span class="status-dot amber"></span><span id="blockedMetric">0</span> bloqueados por validación</div></article>
+      </section>
+
+      <section class="operator-grid">
+        <article class="map-panel">
+          <div class="map-heading"><div class="map-heading-title"><span class="section-kicker">MAPA DE RED</span><h2>Ubicación de nodos</h2></div><div class="map-tools"><span class="map-live"><i></i> 5 NODOS · UG63 EN LÍNEA</span><button class="map-tool" aria-label="Centrar mapa" title="Centrar mapa">⌖</button></div></div>
+          <div class="visual-pair">
+            <section class="visual-card topology-card"><div class="visual-card-heading"><span>TOPOLOGÍA DE CAMPO</span><small>LÍNEAS = ENLACE LoRaWAN</small></div>
+              <div id="damScene" class="terrain-map">
+                <svg class="topology-drawing" viewBox="0 0 900 520" role="img" aria-label="Esquema de red: embalse, presa, descarga y ubicaciones de sensores">
+                  <defs>
+                    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#174959"/><stop offset=".55" stop-color="#123644"/><stop offset="1" stop-color="#0d2734"/></linearGradient>
+                    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#293b3d"/><stop offset="1" stop-color="#17272d"/></linearGradient>
+                    <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#d5e6df" stroke-opacity=".055"/></pattern>
+                    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <rect width="900" height="520" fill="#111d23"/><rect width="900" height="520" fill="url(#mapGrid)"/>
+                  <path d="M0 58 156 28 260 63 352 44 459 82 553 49 655 78 760 48 900 92V0H0Z" fill="url(#ground)" opacity=".9"/>
+                  <path d="M0 520V92l90-26 95 40 91-18 74 54 102-8 79 49 94-24 91 41 84-24v344Z" fill="url(#ground)"/>
+                  <path d="M0 84 92 58l91 46 95-20 72 54 105-10 76 48 93-24 97 42 91-23 88 28v75l-81 17-85-21-86 34-93-24-98 31-100-37-94 16-83-44-85 7-82-43Z" fill="url(#water)" stroke="#6dc6c0" stroke-opacity=".42" stroke-width="2"/>
+                  <path d="M40 122c90-30 145 38 234 7s130 27 207 2 145 34 230 0 119 15 170 1M64 165c74-28 117 23 195 2s142 30 208 4 123 20 192 1 115 14 180-4M85 208c82-22 125 17 193-2s131 24 205 4 123 14 195-7 106 12 149-3" fill="none" stroke="#a3e0d6" stroke-opacity=".17" stroke-width="2"/>
+                  <path d="M585 226 900 306v80L583 306Z" fill="#24363d" stroke="#839498" stroke-opacity=".55" stroke-width="3"/>
+                  <path d="m590 232 310 76M584 254l316 77M583 278l317 77" fill="none" stroke="#bec9c1" stroke-opacity=".22" stroke-width="2"/>
+                  <path d="m650 283 0 48m52-35v48m52-35v48m52-34v48m52-35v48" stroke="#a9b8b4" stroke-opacity=".32" stroke-width="5"/>
+                  <path d="M700 350c45 12 70 36 102 48s48 31 98 39" fill="none" stroke="#2e8991" stroke-width="28" stroke-linecap="round" opacity=".7"/><path d="M700 350c45 12 70 36 102 48s48 31 98 39" fill="none" stroke="#7ad9d4" stroke-width="2" stroke-dasharray="8 10" opacity=".8"/>
+                  <path d="M720 80 162 161M720 80 378 224M720 80 252 364M720 80 675 296M720 80 747 426" class="network-link"/>
+                  <circle cx="720" cy="80" r="22" fill="#dfa95a" fill-opacity=".12" stroke="#e5bd77" stroke-opacity=".7"/><path d="M720 57v46m-12-30 12-13 12 13m-20 11h16m-14 9h12" stroke="#e6c681" stroke-width="2" fill="none"/>
+                  <text x="330" y="142" class="map-area-label">EMBALSE</text><text x="695" y="222" class="map-area-label">PRESA</text><text x="746" y="466" class="map-area-label">CANAL DE DESCARGA</text>
+                  <text x="24" y="30" class="map-coord">CUENCA ALTO VERDE</text><text x="840" y="30" class="map-coord">N ↑</text>
+                </svg>
+                <button class="sensor-pin pin-rak3" data-node="RAK-03" style="--x:18%;--y:31%" aria-label="Seleccionar RAK 3, caudal de entrada"><span class="pin-dot"><b>↓</b></span><span class="pin-label"><strong>RAK 3</strong><small>Caudal</small></span></button>
+                <button class="sensor-pin pin-rak1 selected" data-node="RAK-01" style="--x:42%;--y:43%" aria-label="Seleccionar RAK 1, nivel del embalse"><span class="pin-dot"><b>≈</b></span><span class="pin-label"><strong>RAK 1</strong><small>Nivel</small></span></button>
+                <button class="sensor-pin pin-rak5" data-node="RAK-05" style="--x:28%;--y:70%" aria-label="Seleccionar RAK 5, sensor redundante"><span class="pin-dot"><b>◇</b></span><span class="pin-label"><strong>RAK 5</strong><small>Respaldo</small></span></button>
+                <button class="sensor-pin pin-rak4" data-node="RAK-04" style="--x:75%;--y:57%" aria-label="Seleccionar RAK 4, compuerta virtual"><span class="pin-dot actuator"><b>▥</b></span><span class="pin-label"><strong>RAK 4</strong><small>Compuerta</small></span></button>
+                <button class="sensor-pin pin-rak2" data-node="RAK-02" style="--x:83%;--y:82%" aria-label="Seleccionar RAK 2, nivel aguas abajo"><span class="pin-dot"><b>≈</b></span><span class="pin-label"><strong>RAK 2</strong><small>Aguas abajo</small></span></button>
+                <button class="gateway-pin" aria-label="Gateway UG63 en línea"><span class="gateway-symbol">⌁</span><span><strong>UG63</strong><small>GATEWAY</small></span><i></i></button>
+                <div class="gate-overlay"><span class="gate-beam"></span><span class="gate-overlay-label"><b id="sceneState">CERRADA</b></span></div>
+              </div>
+            </section>
+            <section id="videoScene" class="visual-card video-card"><div class="visual-card-heading"><span>VIDEO DE REFERENCIA</span><small id="videoStateLabel">OPERACIÓN NORMAL</small></div><div class="video-frame"><video id="sceneVideo" class="scene-video" autoplay muted loop playsinline aria-label="Video de referencia del escenario de represa"><source src="assets/scenes/tranquilo.mp4" type="video/mp4"></video><div class="video-vignette"></div><div class="video-caption"><span class="clip-indicator"></span><strong id="clipBadge">NORMAL</strong><small id="videoMessage">Escenario de referencia</small></div><div id="criticalBanner" class="critical-banner" hidden><i></i> FALLA TOTAL</div><button id="soundBtn" class="sound-toggle" aria-label="Activar sonido del clip" title="Activar sonido del clip">♫ <span>SONIDO OFF</span></button></div></section>
+          </div>
+          <div class="map-footer"><span><i class="status-dot green"></i> 5 nodos conectados</span><span><b>UG63</b> · Gateway</span><span class="map-footer-right">Selecciona un nodo para ver detalles</span></div>
+        </article>
+
+        <aside class="operator-rail">
+          <section class="rail-card selected-device">
+            <div class="rail-heading"><div><span class="section-kicker">DISPOSITIVO SELECCIONADO</span><h2 id="selectedNodeName">RAK 1 · Nivel embalse</h2></div><span id="deviceStatus" class="device-status"><i></i> EN LÍNEA</span></div>
+            <div class="device-reading"><div><span class="reading-label">LECTURA ACTUAL</span><strong id="selectedReading">64 <small>%</small></strong><span class="reading-time">Actualizada hace 2 s</span></div><div class="signal-box"><span>RSSI <b>−87 dBm</b></span><span>SNR <b>+7 dB</b></span></div></div>
+            <div class="chart-heading"><span>HISTORIAL · ÚLTIMOS 5 MIN</span><span id="chartState" class="chart-ok">ESTABLE</span></div>
+            <div class="mini-chart"><div class="chart-y"><span>100</span><span>50</span><span>0</span></div><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-label="Gráfico de telemetría del sensor"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#66cfca" stop-opacity=".22"/><stop offset="1" stop-color="#66cfca" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0 70 C22 67 27 64 44 66 S68 62 84 59 104 63 124 55 149 53 164 55 185 48 202 50 229 42 246 45 264 40 282 43 303 34 320 38 342 30 361 35 384 26 400 28V100H0Z"/><path class="chart-line" d="M0 70 C22 67 27 64 44 66 S68 62 84 59 104 63 124 55 149 53 164 55 185 48 202 50 229 42 246 45 264 40 282 43 303 34 320 38 342 30 361 35 384 26 400 28"/><circle id="chartPoint" cx="399" cy="28" r="4"/></svg></div>
+            <div class="chart-axis"><span>−5 min</span><span>−2 min</span><span>AHORA</span></div>
+          </section>
+
+          <section class="rail-card control-card">
+            <div class="rail-heading"><div><span class="section-kicker">CONTROL DE PROCESO</span><h2>Compuerta de descarga</h2></div><span class="virtual-tag">ACTUADOR</span></div>
+            <div class="gate-control-row"><span>Posición objetivo</span><strong id="gateTargetLabel">0%</strong></div><input id="gateRange" type="range" min="0" max="100" step="5" value="0" aria-label="Posición objetivo de compuerta"><div class="range-labels"><span>CERRADA</span><span>ABIERTA</span></div>
+            <button id="requestGateBtn" class="request-button"><span>Solicitar apertura</span><b id="requestGateValue">0%</b><span class="button-arrow">→</span></button>
+            <div class="control-result"><span class="control-check">✓</span><span>Validación del controlador</span><b id="controlDecision">LISTA</b></div>
+          </section>
+
+          <section class="rail-card redteam-card">
+            <div class="rail-heading"><div><span class="section-kicker">EJERCICIO RED TEAM</span><h2>Inyección de escenario</h2></div><span class="redteam-glyph">⌁</span></div>
+            <p>Elige una prueba. El ejercicio es local; no transmite RF.</p>
+            <div class="attack-buttons"><button id="replayBtn"><span>⟲</span> Repetir lectura antigua</button><button id="spoofBtn"><span>⌁</span> Nodo autorizado comprometido</button><button id="failureBtn" class="failure-action"><span>⚠</span> Falla total</button></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="bottom-grid"><article class="bottom-card events-card"><div class="bottom-heading"><div><span class="section-kicker">AUDITORÍA EN VIVO</span><h2>Registro de eventos</h2></div><button id="clearLog" class="text-button">LIMPIAR</button></div><div id="eventLog" class="event-log" aria-live="polite"></div></article></section>
+      <footer><span>ALTO VERDE CYBER RANGE <b>·</b> ESCENARIO DE ENTRENAMIENTO</span><span>UG63 · CHIRPSTACK · LoRaWAN</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="connectionDialog" class="connection-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form><span class="section-kicker">INTEGRACIÓN EN PREPARACIÓN</span><h2>Conexión flexible a ChirpStack</h2><p>El mapa funciona en local y no depende de una IP fija. La conexión a ChirpStack se añadirá mediante una dirección configurable para cambiar entre tu red y el hotspot.</p><p class="dialog-note">Este prototipo no almacena ni envía credenciales.</p><form method="dialog"><button class="primary-button">Entendido</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

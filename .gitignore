@@ -1,0 +1,8 @@
+.pio/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+firmware/AltoVerde_RAK3172_RUI3/secrets.h
+firmware/AltoVerde_RAK3172_RUI3/chirpstack_registro.local.md
